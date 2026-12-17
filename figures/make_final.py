@@ -31,7 +31,7 @@ FK = pd.read_csv(RES / "fcs_examples_kinetics.csv")
 ACF = pd.read_csv(RES / "fcs_acf_examples.csv")
 SC = pd.read_csv(RES / "examples_bonds_scores.csv"); SC = SC[SC.decoder == "posterior mode"]
 TH = pd.read_csv(RES / "thresholds_table.csv")
-AS = pd.read_csv(ROOT / "astra/summary.csv").set_index(["model", "decoder"])
+AS = pd.read_csv(ROOT / "results/decoder_variants.csv").set_index(["model", "decoder"])
 IMP = AS.loc[("fineRates", "median")]
 HMMR = np.r_[KR.kon_ratio, KR.loss_ratio]
 ALPHA = float(KR.alpha_fit.mean())
@@ -166,7 +166,7 @@ fig.text(0.68, 0.50, "seen:  every step", fontsize=17, color=DIM, va="top")
 fig.text(0.68, 0.42, r"$\Delta x \sim \mathcal{N}\!\left(0,\;2D_n\Delta t + 2\sigma^2\right)$", fontsize=24, va="top")
 fig.text(0.68, 0.30, f"{100*IMP.exact:.1f} %", fontsize=46, weight="bold", color=CYAN, va="top")
 fig.text(0.68, 0.18, f"exact bonds per frame, 3 movies\nwithin ±1 bond: {100*IMP.within:.0f} %", fontsize=15, color=FG, va="top")
-foot(fig, "3 simulated 6-site example movies; numbers: improved decoder (D and rate mixture, posterior median), astra/summary.csv; movie panel: same decoder, movie 8PXAOX")
+foot(fig, "3 simulated 6-site example movies; numbers: improved decoder (D and rate mixture, posterior median), results/decoder_variants.csv; movie panel: same decoder, movie 8PXAOX")
 figs.append(fig)
 
 # ---------------------------------------------------------------- 5 fluctuations
@@ -199,7 +199,7 @@ for i, (c, h, t) in enumerate(cards):
 fig.text(0.05, 0.24, f"Bond counting: {100*IMP.exact:.1f} % exact, {100*IMP.within:.0f} % within ±1 bond, from motion alone.",
          fontsize=18, color=FG, va="top")
 fig.text(0.05, 0.16, "Motion is the measurement.", fontsize=26, weight="bold", color=CYAN, va="top")
-foot(fig, "astra/summary.csv (3 simulated 6-site example movies); fit + decode 4–8 min per movie")
+foot(fig, "results/decoder_variants.csv (3 simulated 6-site example movies); fit + decode 4–8 min per movie")
 figs.append(fig)
 
 with PdfPages(OUT / "pitch_2.11.pdf") as pdf:

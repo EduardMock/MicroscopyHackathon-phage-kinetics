@@ -1,5 +1,4 @@
-"""Mixture posterior decoder: copied unchanged in logic from astra/decode.py (independent review by
-GPT Astra). 7 per-track D-scale nodes x 2 (kon, gamma) multipliers."""
+"""Mixture posterior decoder: 7 per-track D-scale nodes x 2 (kon, gamma) multipliers."""
 import numpy as np
 from bondhmm import forward, posterior
 

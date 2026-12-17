@@ -17,7 +17,7 @@ Stages (cached outputs are reused; --run-fits re-runs the expensive stages):
   4. n_binders: data movies from conditions.csv; test movies by full-data likelihood of the N = 6
      and N = 18 fits plus a plausibility check of the N = 18 mobility law (alpha_18 >= 0.55), validated
      on 23 data movies with known N.
-  5. Bonds: mixture posterior (src/decode_mixture.py, from the Astra review: per-track D scale
+  5. Bonds: mixture posterior (src/decode_mixture.py: per-track D scale
      x rate multipliers) with the chosen parameters; posterior median (minimises MAE) and mode
      (maximises exact share) both scored on examples_bonds.
 Outputs: results/submission/{params_data.csv, params_test.csv, bonds/<movie>.parquet},
